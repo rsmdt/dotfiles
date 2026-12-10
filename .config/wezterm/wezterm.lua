@@ -86,6 +86,7 @@ config.font = wezterm.font({ family = "FiraCode Nerd Font" })
 -- config.font = wezterm.font({ family = "0xProto Nerd Font" })
 -- config.font = wezterm.font("JetBrains Mono", { weight = "Bold", italic = true })
 config.font_size = 14.0
+config.font_dirs = { wezterm.home_dir .. "/Library/Fonts" }
 config.font_rules = {
 	{
 		italic = true,
