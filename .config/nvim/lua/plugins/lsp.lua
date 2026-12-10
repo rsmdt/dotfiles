@@ -55,7 +55,7 @@ return {
 
 	{
 		"rsmdt/quarry.nvim",
-		dir = "/Users/irudi/Code/personal/lua/quarry.nvim", -- local checkout with deferred-setup changes; restore version = "^5.0.0" once released
+		version = "^5.0.0",
 		event = { "VeryLazy" },
 		dependencies = {
 			{ "mason-org/mason.nvim", version = "^2.0.0" },

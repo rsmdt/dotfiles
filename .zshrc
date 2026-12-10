@@ -1,12 +1,4 @@
-# zmodload zsh/zprof
-setopt autocd
-
-# XDG Base Directory Specification
-# Many tools (brew bundle, etc.) check this variable for config location
-# @see https://specifications.freedesktop.org/basedir-spec/latest/
-export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
-export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+setopt autocd extendedglob
 
 # Local bin directory for user scripts
 export PATH="$HOME/.local/bin:$PATH"
@@ -16,21 +8,10 @@ export PATH="$HOME/.local/bin:$PATH"
 _is_user_tty=false
 [[ -o interactive && -t 1 ]] && _is_user_tty=true
 
-# if (( $+commands[herdr] )); then
-#   : ${HERDR_AUTOSTART:=true}
-#   if [[ "$HERDR_AUTOSTART" == "true" && -z "$HERDR_ENV" && -z "$TMUX" && -z "$VIM" && -o interactive && -t 0 && -t 1 && "$TERM" != "dumb" ]]; then
-#     herdr
-#   fi
-# fi
-
-if [[ $+commands[brew] == "0" ]]; then
-  # if [[ "$(uname -m)" == "x86_64" ]]; then
-  #   if [[ -f /usr/local/Homebrew/bin/brew ]]; then
-  #     eval $(/usr/local/Homebrew/bin/brew shellenv)
-  #   fi
-  # else
-  if [[ -x /opt/homebrew/bin/brew ]]; then
-    eval $(/opt/homebrew/bin/brew shellenv)
+if (( $+commands[herdr] )); then
+  : ${HERDR_AUTOSTART:=true}
+  if [[ "$HERDR_AUTOSTART" == "true" && -z "$HERDR_ENV" && -z "$TMUX" && -z "$VIM" && -o interactive && -t 0 && -t 1 && "$TERM" != "dumb" ]]; then
+    herdr
   fi
 fi
 
@@ -70,10 +51,6 @@ source "${ZINIT_HOME}/zinit.zsh"
 zinit ice wait lucid
 zinit light Aloxaf/fzf-tab
 
-# Syntax highlighting - turbo loaded
-zinit ice wait lucid depth=1
-zinit light zsh-users/zsh-syntax-highlighting
-
 # Autosuggestions - turbo loaded with fix for first prompt
 # atload calls the start function since precmd won't fire on first prompt
 zinit ice wait lucid depth=1 atload'_zsh_autosuggest_start'
@@ -91,9 +68,13 @@ zinit snippet OMZ::lib/completion.zsh
 zinit ice wait lucid
 zinit snippet OMZ::plugins/colored-man-pages
 
+# Syntax highlighting - turbo loaded
+zinit ice wait lucid depth=1
+zinit light zsh-users/zsh-syntax-highlighting
+
 # Optimized compinit: only regenerate completion dump once per day
 autoload -Uz compinit
-if [[ -n ~/.zcompdump(#qN.mh+24) ]]; then
+if [[ ! -f ~/.zcompdump || -n ~/.zcompdump(#qN.mh+24) ]]; then
   compinit
   touch ~/.zcompdump
 else
@@ -285,6 +266,4 @@ if [[ $+commands[atuin] == "1" ]]; then
   eval "$(atuin init zsh)"
 fi
 
-source "${HOME}/.zshrc.user.zsh"
-
-# zprof
+[[ -r "${HOME}/.zshrc.user.zsh" ]] && source "${HOME}/.zshrc.user.zsh"
